@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luke 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>7. desember</h1>
+    <p> Dagens oppgave er en ny rebus. Skriv løsningsordet i boksen nedenfor.</p><br>
+
+    <div>
+        <img height="350" src="bilder/oppgave7.png" alt="Rebus"><br><br> 
+    </div>
+
+    <div>
+        <label for="løsning1" style="font-size: large; color: white;">Løsningsord:</label><br><br>
+        <input class="ramme" type="text" id="svarFelt"  style="height: 50px; width: 300px; font-size: large; text-align: center"><br><br>
+        <button onclick="sjekkSvar()">Sjekk svar</button>
+        <p style="font-size: larger; color: white;" id="melding"></p>
+    </div>
+
+    <script>
+        svarFelt.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+        sjekkSvar(); // Kjører sjekken hvis tasten er Enter
+        }
+    });
+
+    function sjekkSvar() {
+        const losningsord = "skumnisse"; 
+        const brukerSvar = document.getElementById("svarFelt").value.trim();
+        const melding = document.getElementById("melding");
+
+        if (brukerSvar.toLowerCase() === losningsord) {
+        melding.textContent = "Gratulerer! Du klarte dagens oppgave:)";
+        } else {
+        melding.textContent = "Feil, prøv igjen.";
+        }
+    }
+    </script> <br><br><br>
+
+
+
+</body>
+</html>

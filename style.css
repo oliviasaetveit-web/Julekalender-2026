@@ -1,0 +1,258 @@
+body{
+    background-color: rgb(173, 12, 12);
+}
+
+h1{
+    text-align: center; 
+    color: white;
+}
+
+p{
+    text-align: center; 
+    color: white;
+}
+
+div{
+    text-align: center;
+}
+
+.ramme{
+    border-color: black; 
+    border-radius: 2px;
+}
+
+
+/*RØD TRÅD*/
+.container {
+    width: 750px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.round-btn {
+    width: 150px;
+    height: 75px;
+    font-size: 15px;
+    background-color: white;
+    color: black;
+    border-radius: 250px;
+    border: none;
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: inline-block;
+    cursor: pointer;
+}
+
+/* Markert (valgt) knapp */
+.valgt {
+    background-color: #d3d3d3;
+    border: 2px solid #555;
+}
+
+/* Farger for de fire kategoriene når de er løst */
+.riktig-kategori-0 {
+    background-color: #f9c74f; /* gul */
+}
+.riktig-kategori-1 {
+    background-color: #90be6d; /* grønn */
+}
+.riktig-kategori-2 {
+    background-color: #577590; /* blå */
+    color: white;
+}
+.riktig-kategori-3 {
+    background-color: #f94144; /* rød */
+    color: white;
+}
+
+#bekreftKnapp {
+    font-size: 20px;
+    padding: 10px 30px;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#melding {
+    font-weight: bold;
+    height: 20px;
+    text-align: center;
+}
+
+
+#losteRader {
+    width: 750px;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 auto 20px auto;
+}
+
+.lost-rad {
+    width: 100%;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.lost-rad .kategori-navn {
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.lost-rad .kategori-ord {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#prikker {
+    display: inline-flex;
+    gap: 8px;
+    vertical-align: middle;
+}
+
+.prikk {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: white;
+    display: inline-block;
+}
+
+.prikk.brukt {
+    background-color: transparent;
+    border: 2px solid white;
+}
+
+
+/*KRYSSORD*/
+
+.kryssord-brett {
+    display: grid;
+    grid-template-columns: repeat(15, 40px); /* 15 kolonner, 40px bred hver */
+    grid-template-rows: repeat(14, 40px);
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.kryssord-brett11 {
+    display: grid;
+    grid-template-columns: repeat(13, 40px); /* 12 kolonner, 40px bred hver */
+    grid-template-rows: repeat(14, 40px);
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.rute {
+    width: 100%;
+    height: 100%;
+    min-width: 0;   /* VIKTIG: fjerner nettleserens standard minimumsbredde på input */
+    text-align: center;
+    font-size: 20px;
+    text-transform: uppercase;
+    border: 1px solid #333;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.blokkert {
+    background-color: black;
+}
+
+#sjekkKnapp {
+    font-size: 20px;
+    padding: 10px 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.rute.riktig {
+    background-color: #90be6d; /* grønn */
+    color: white;
+}
+
+.rute.feil {
+    background-color: #f94144; /* rød */
+    color: white;
+}
+
+.rod-rute {
+    background-color: rgb(173, 12, 12); /* samme farge som body-bakgrunnen */
+    border: none; /* ingen kant, siden den skal "forsvinne" */
+}
+
+.klue-rute {
+    background-color: black;
+    color: white;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+    line-height: 1.1;
+}
+
+
+/*WORDLE*/
+#wordleBrett {
+    display: grid;
+    grid-template-rows: repeat(6, 60px);
+    gap: 6px;
+    width: fit-content;
+    margin: 20px auto;
+}
+
+.wordleRad {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 6px;
+}
+
+.wordleRute {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #3a3a3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.wordleRute.riktig {
+    background-color: #538d4e; /* grønn */
+    border-color: #538d4e;
+}
+
+.wordleRute.feil-plass {
+    background-color: #b59f3b; /* gul */
+    border-color: #b59f3b;
+}
+
+.wordleRute.feil {
+    background-color: #8f8f92; /* grå */
+    border-color: #3a3a3c;
+}
+
+#wordleMelding {
+    font-size: 18px;
+    font-weight: bold;
+    height: 24px;
+}
