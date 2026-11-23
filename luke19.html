@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luke 19</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <br>
+    <h1> 19. desember</h1>
+        <p> Dagens oppgave er å stokke om på bokstavene slik at de danner ett ord. Hint: Sammenkomst. Skriv inn svaret i boksen nedenfor.</p> <br><br>
+
+
+    <div>
+        <img height="150" src="bilder/Juletrefest.png" alt="Fjertete lus"><br><br><br>
+    </div>
+
+        <div class="løsningsfelt">
+        <label for="løsning1" style="font-size: large; color: white;">Løsningsord:</label><br><br>
+        <input class= "ramme" type="text" id="svarFelt"  style="height: 50px; width: 300px; font-size: large; text-align: center;"><br><br>
+        <button onclick="sjekkSvar()">Sjekk svar</button>
+        <p style="font-size: larger; color: white;" id="melding"></p>
+    </div>
+
+    <script>
+        svarFelt.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+        sjekkSvar(); // Kjører sjekken hvis tasten er Enter
+        }
+    });
+
+    function sjekkSvar() {
+        const losningsord = "juletrefest";
+        const brukerSvar = document.getElementById("svarFelt").value.trim();
+        const melding = document.getElementById("melding");
+
+        if (brukerSvar.toLowerCase() === losningsord) {
+        melding.textContent = "Gratulerer! Du klarte dagens oppgave:)";
+        } else {
+        melding.textContent = "Feil, prøv igjen.";
+        }
+    }
+    </script> <br><br><br>
+
+</body>
+</html>

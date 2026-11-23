@@ -7,11 +7,30 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
     <br>
 
     <h1> 15. desember</h1>
-    <p> Klarer du dagens oppgave?</p>
+
+    <p>Det er 15. desember! Dagens oppgave er å sortere disse ordene i 4 ulike kategorier. Klarer du dagens oppgave?</p><br>
+
+
+    <div class="container" id="losteRader">
+    <!-- Løste kategorier vises her, øverst -->
+    </div>
+
+    <div class="container" id="spillbrett">
+        <!-- Knappene genereres av JavaScript -->
+    </div>
+
+    <p>Gjenstående forsøk: <span id="prikker"></span></p>
+
+    <p id="melding"></p>
+
+    <div class="container">
+        <button id="bekreftKnapp" onclick="sjekkSvar()">BEKREFT</button>
+    </div> <br><br>
+
+    <script src="luke15.js"></script>
 
 </body>
 </html>
