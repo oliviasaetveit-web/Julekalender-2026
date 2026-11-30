@@ -16,7 +16,68 @@
     </a>
     
     <h1> 23. desember</h1>
-    <p> Klarer du dagens oppgave?</p>
+    <p> Det mangler to bokstaver i denne gruppen. Skriv de to bokstavene som skal erstatte spørsmålstegnet i boksen nedenfor.</p>
+        <br><br>
+        <div style="border: 2px solid; width: 200px; height: 150px;  margin: 0 auto; background-color: white;">
+        <img height="150" src="bilder/MW.png" alt="?"><br><br><br>
+    </div>
+
+    <br><br>
+
+        <div class="løsningsfelt">
+        <label for="løsning1" style="font-size: large; color: white;">Løsningsord:</label><br><br>
+        <input class= "ramme" type="text" id="svarFelt"  style="height: 50px; width: 300px; font-size: large; text-align: center;"><br><br>
+        <button onclick="sjekkSvar()">Sjekk svar</button>
+        <p style="font-size: larger; color: white;" id="melding"></p>
+    </div>
+
+    <script>
+        svarFelt.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+        sjekkSvar(); // Kjører sjekken hvis tasten er Enter
+        }
+    });
+
+    function sjekkSvar() {
+        const losningsord = "mw";
+        const brukerSvar = document.getElementById("svarFelt").value.trim();
+        const melding = document.getElementById("melding");
+
+        if (brukerSvar.toLowerCase() === losningsord) {
+        melding.textContent = "Gratulerer! Du klarte dagens oppgave:)";
+        visGif();
+        } else {
+        melding.textContent = "Feil, prøv igjen.";
+        }
+    }
+    </script> <br><br><br>
+
+    <div id="gifPopup" class="wordleGifPopup">
+    <div class="wordleGifInnhold">
+        <button id="gifLukk" aria-label="Lukk">✕</button>
+        <img src="bilder/dinner-for-one-drink-cheers.gif" alt="Gratulerer!">
+    </div>
+</div>
+
+<script>
+    const gifPopup = document.getElementById("gifPopup");
+
+    function visGif() {
+        gifPopup.classList.add("synlig");
+    }
+
+    function skjulGif() {
+        gifPopup.classList.remove("synlig");
+    }
+
+    // Lukk med X-knappen
+    document.getElementById("gifLukk").addEventListener("click", skjulGif);
+
+    // Lukk ved å klikke utenfor bildet
+    gifPopup.addEventListener("click", function(e) {
+        if (e.target === gifPopup) skjulGif();
+    });
+</script>
 
 </body>
 </html>

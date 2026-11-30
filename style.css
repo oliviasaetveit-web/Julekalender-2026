@@ -494,3 +494,53 @@ div{
 .ordboks.drar {
     opacity: 0.4;
 }
+
+/* Pop-up gif*/
+
+.wordleGifPopup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.wordleGifPopup.synlig {
+    display: flex;
+}
+
+.wordleGifInnhold {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    animation: wordleGifPopp 0.3s ease-out;
+}
+
+.wordleGifInnhold img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+}
+
+#wordleGifLukk {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes wordleGifPopp {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
