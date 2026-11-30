@@ -94,17 +94,17 @@ div{
 }
 
 /* Farger for de fire kategoriene når de er løst */
-.riktig-kategori-0 {
+.riktig-kategori-2 {
     background-color: #f9c74f; /* gul */
 }
 .riktig-kategori-1 {
     background-color: #90be6d; /* grønn */
 }
-.riktig-kategori-2 {
+.riktig-kategori-3 {
     background-color: #577590; /* blå */
     color: white;
 }
-.riktig-kategori-3 {
+.riktig-kategori-0 {
     background-color: #f94144; /* rød */
     color: white;
 }
