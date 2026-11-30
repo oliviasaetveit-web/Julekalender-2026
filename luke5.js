@@ -36,7 +36,7 @@ const kluer = {
     "4-4": "Hedensk feiring",
     "4-2": "Transport-dyr",
     "5-0": "Bibelsk by",
-    "5-9": "Feil-melding",
+    "5-9": "Feil-melding/ Drikk",
     "6-1": "Øyne",
     "6-4": "Mangel-vare i Betlehem",
     "6-8": "Antall katte-liv",
@@ -52,7 +52,7 @@ const kluer = {
     "8-13": "Eulers tall",
     "9-5": "Krøllalfa",
     "9-8": "Fikle",
-    "10-5": "Overrekke",
+    "10-5": "Overrekke/μ",
     "10-8": "Rettmessig far",
     "10-9": "Arvestoff/ Tresort",
     "11-4": "Frukten",
@@ -70,7 +70,6 @@ function lagBrett() {
     brett.forEach((rad, radIndex) => {
         rad.forEach((celle, kolonneIndex) => {
             const nøkkel = radIndex + "-" + kolonneIndex;
-
             if (celle === "rød") {
                 const rødRute = document.createElement("div");
                 rødRute.className = "rod-rute";
