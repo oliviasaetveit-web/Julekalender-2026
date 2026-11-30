@@ -120,6 +120,72 @@ document.addEventListener("input", function(e) {
     }
 });
 
+document.addEventListener("keydown", function(e) {
+    if (!e.target.classList.contains("rute")) return;
+
+    const retninger = {
+        ArrowRight: [0, 1],
+        ArrowLeft: [0, -1],
+        ArrowDown: [1, 0],
+        ArrowUp: [-1, 0]
+    };
+
+    const retning = retninger[e.key];
+    if (!retning) return;
+
+    e.preventDefault(); // hindrer at siden scroller eller markøren flytter seg i ruten
+
+    let rad = parseInt(e.target.dataset.rad);
+    let kolonne = parseInt(e.target.dataset.kolonne);
+
+    // Gå i valgt retning til vi finner en rute man kan skrive i
+    while (true) {
+        rad += retning[0];
+        kolonne += retning[1];
+
+        // Stopp hvis vi går utenfor brettet
+        if (rad < 0 || rad >= brett.length || kolonne < 0 || kolonne >= brett[0].length) return;
+
+        const neste = document.querySelector(
+            `.rute[data-rad="${rad}"][data-kolonne="${kolonne}"]`
+        );
+
+        if (neste) {
+            neste.focus();
+            return;
+        }
+    }
+});
+
+document.addEventListener("focusin", function(e) {
+    if (e.target.classList.contains("rute")) e.target.select();
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key !== "Backspace") return;
+    if (!e.target.classList.contains("rute")) return;
+    if (e.target.value !== "") return; // ruten har en bokstav, la Backspace slette den som vanlig
+
+    e.preventDefault();
+
+    const rad = parseInt(e.target.dataset.rad);
+    let kolonne = parseInt(e.target.dataset.kolonne);
+
+    // Gå mot venstre i samme rad til vi finner en rute man kan skrive i
+    while (kolonne > 0) {
+        kolonne--;
+
+        const forrige = document.querySelector(
+            `.rute[data-rad="${rad}"][data-kolonne="${kolonne}"]`
+        );
+
+        if (forrige) {
+            forrige.focus();
+            return;
+        }
+    }
+});
+
 
 function sjekkKryssord() {
     const ruter = document.querySelectorAll(".rute");
