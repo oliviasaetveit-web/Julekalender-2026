@@ -10,7 +10,7 @@ const kategorier = [
         ord: ["CELSIUS", "NOBEL", "PALME", "BORG"]
     },
     {
-        navn: "Homofoner",
+        navn: "Uttales likt",
         ord: ["HJUL", "JUL", "JOULE", "IUEL"]
     },
     {
