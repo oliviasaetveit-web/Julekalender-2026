@@ -15,7 +15,7 @@ const kategorier = [
     },
     {
         navn: "Rimer på kortfarge",
-        ord: ["PUTER", "LØVER", "TAR", "ERTER"]
+        ord: ["PUTER", "LØVER", "PAR", "ERTER"]
     }
 ];
 
